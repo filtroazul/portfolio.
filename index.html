@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcela Correa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  background:url('fundo.png') no-repeat center center fixed;
+  background-size:cover;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  backdrop-filter:blur(12px);               /* ⬅ blur mais leve */
+  background:rgba(255,255,255,0.38);        /* ⬅ menos branco */
+  z-index:1000;
+  transition:opacity 1.5s ease, backdrop-filter 1.5s ease;
+}
+
+#intro.fadeout{
+  opacity:0;
+  backdrop-filter:blur(0px);
+  pointer-events:none;
+}
+
+#intro h1{
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  letter-spacing:2px;
+  color:#111;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* selo verificado */
+.verificado{
+  width:22px;
+  height:22px;
+  background:url('https://upload.wikimedia.org/wikipedia/commons/e/e4/Twitter_Verified_Badge.svg') no-repeat center;
+  background-size:contain;
+}
+
+/* SITE */
+#site{
+  display:none;
+  padding:30px 20px;
+  min-height:100vh;
+}
+
+.fade{
+  opacity:0;
+  animation:fade 1.2s forwards;
+}
+
+@keyframes fade{to{opacity:1}}
+
+.profile-img{
+  width:320px;
+  max-width:85vw;
+  border-radius:50%;
+  margin:0 auto 20px;
+  display:block;
+}
+
+h1{
+  color:#fff;
+  font-size:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.subtitulo{
+  color:#f0f0f0;
+  margin:6px 0 32px;
+}
+
+.card-link{
+  display:block;
+  margin:14px auto;
+  max-width:280px;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  transition:.3s;
+}
+
+.card-link:hover{transform:scale(1.02)}
+
+.card-link img{width:100%;display:block}
+
+@media(max-width:768px){
+  .profile-img{width:260px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h1 id="introText"></h1>
+</div>
+
+<div id="site">
+
+<img class="profile-img fade" src="5.png">
+
+<h1 id="name" class="fade"></h1>
+<div id="job" class="subtitulo fade"></div>
+
+<a class="card-link fade" href="https://marcelacorrea.vercel.app" target="_blank"><img src="./1.png"></a>
+<a class="card-link fade" href="https://api.whatsapp.com/send?phone=5527998273934" target="_blank"><img src="./2.png"></a>
+<a class="card-link fade" href="https://www.linkedin.com/in/marcela-correa-85497b1b3/" target="_blank"><img src="./linkedin.png"></a>
+
+</div>
+
+<script>
+const nameText = "Marcela Correa";
+const jobText = "Estrategista e Publicitária";
+
+function typeText(el, text, speed, callback){
+  let i=0;
+  const timer=setInterval(()=>{
+    el.innerHTML += text[i++];
+    if(i>=text.length){
+      clearInterval(timer);
+      if(callback) callback();
+    }
+  }, speed);
+}
+
+typeText(document.getElementById("introText"), nameText, 120, ()=>{
+  document.getElementById("introText").innerHTML += '<span class="verificado"></span>';
+
+  setTimeout(()=>{
+    document.getElementById("intro").classList.add("fadeout");
+    setTimeout(()=>{
+      document.getElementById("intro").style.display="none";
+      document.getElementById("site").style.display="block";
+      document.body.style.overflow="auto";
+
+      typeText(document.getElementById("name"), nameText, 80, ()=>{
+        document.getElementById("name").innerHTML += '<span class="verificado"></span>';
+      });
+
+      typeText(document.getElementById("job"), jobText, 60);
+
+      document.querySelectorAll(".fade").forEach((el,i)=>{
+        el.style.animationDelay=(i*0.25)+"s";
+      });
+
+    },1500);
+  },700);
+});
+</script>
+
+</body>
+</html>
